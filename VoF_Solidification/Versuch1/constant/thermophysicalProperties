@@ -1,0 +1,18 @@
+// Schmelz-/Erstarrungstemperaturen
+Tsolidus        273.15;     // K, Beginn des Gefrierens
+Tliquidus       273.15;     // K, Ende des Gefrierens (reines Wasser)
+
+// Densities
+rhoSolid        917;       
+rhoLiquid       1000;       
+
+// Specific heat
+cpSolid         2100;       
+cpLiquid        4186;       
+
+// heat transfer
+kSolid          2.2;        
+kLiquid         0.6;       
+
+// Latent Heat
+L               334000;     

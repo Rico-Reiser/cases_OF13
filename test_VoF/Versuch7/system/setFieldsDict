@@ -1,0 +1,39 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | setFieldsDict                                   |
+|  \\    /   O peration     |                                                 |
+|   \\  /    A nd           | Version: 13                                     |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+
+// Default values
+defaultFieldValues
+(
+    volScalarFieldValue alpha 0
+);
+
+// Regions to overwrite
+regions
+(
+    sphereToCell
+    {
+        centre (2.5 2.5 1.0);
+        radius 1.0;
+
+        fieldValues
+        (
+            volScalarFieldValue alpha 1
+        );
+    }
+);
+
+/*---------------------------------------------------------------------------*/

@@ -1,0 +1,12 @@
+rhoLiquid 1000;
+rhoSolid 917;
+
+cpLiquid 4180;
+cpSolid 2100;
+
+kLiquid 0.6;
+kSolid 2.2;
+
+L 3.34e5;        // Latent heat
+Tsolidus 273;
+Tliquidus 273.1;

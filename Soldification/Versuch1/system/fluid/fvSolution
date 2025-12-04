@@ -1,0 +1,63 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+
+// Solver settings for solidificationFoam
+
+solvers
+{
+    // Temperature / Enthalpy solver
+    "(T|h).*"
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-08;
+        relTol          0;
+        nSweeps         1;
+    }
+
+    // Liquid fraction solver (if needed)
+    "fLiquid.*"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-08;
+        relTol          0;
+    }
+
+    // Mixture properties (rho, cp, k) are just updated fields, no solver needed
+    "rho.*" {}
+    "cp.*" {}
+    "k.*" {}
+}
+
+// SIMPLE / PISO settings are irrelevant for pure conduction, but we can keep a basic loop
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    residualControl
+    {
+        T       1e-06;
+        h       1e-06;
+        fLiquid 1e-08;
+    }
+}
+
+PISO
+{
+    nCorrectors               1;
+    nNonOrthogonalCorrectors  0;
+}
+
+// ************************************************************************* //

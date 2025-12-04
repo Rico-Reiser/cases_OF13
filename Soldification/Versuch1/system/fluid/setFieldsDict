@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+
+// Default values for all fields
+defaultFieldValues
+(
+    volScalarFieldValue fLiquid 0
+    volScalarFieldValue T 273
+);
+
+// Zones to initialize specific regions
+zones
+{
+    // Beispiel: Zylinder oder Box in der Domain
+    cylinderZone
+    {
+        type        cylinder;  
+
+        centre      (0 0 0);   
+        radius      0.05;      
+        height      1.0;       
+
+        values
+        {
+            T       300;       
+            fLiquid 1;         
+        }
+    }
+
+    // Optional: weitere Zonen
+    // boxZone
+    // {
+    //     type  box;
+    //     box   (-0.1 -0.1 -0.1) (0.1 0.1 0.1);
+    //     values
+    //     {
+    //         T       280;
+    //         fLiquid 0;
+    //     }
+    // }
+}
+
+// ************************************************************************* //
+

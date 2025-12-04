@@ -1,0 +1,76 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-326f58eca1b4
+Exec   : blockMesh
+Date   : Nov 23 2025
+Time   : 17:43:00
+Host   : "Rico"
+PID    : 33553
+I/O    : uncollated
+Case   : /home/rico-reiser/test_VoF/Versuch4
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "blockMeshDict"
+
+Creating block mesh from
+    "system/blockMeshDict"
+No non-linear block edges defined
+No non-planar block faces defined
+Creating topology blocks
+Creating topology patches
+
+Creating block mesh topology
+
+Basic statistics
+    Number of internal faces : 0
+    Number of boundary faces : 6
+    Number of defined boundary faces : 6
+    Number of undefined boundary faces : 0
+
+Checking topology
+Creating block offsets
+Creating merge list .
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale 0.001
+    Block 0 cell size :
+        i : 0.0005
+        j : 0.0005
+        k : 0.00038333333 .. 0.00038333333
+
+No patch pairs to merge
+
+Writing polyMesh
+----------------
+Mesh Information
+----------------
+  boundingBox: (-0.015 -0.015 -0.003) (0.015 0.015 0.02)
+  nPoints: 226981
+  nCells: 216000
+  nFaces: 658800
+  nInternalFaces: 637200
+----------------
+Patches
+----------------
+  patch 0 (start: 637200 size: 3600) name: bottom
+  patch 1 (start: 640800 size: 3600) name: top
+  patch 2 (start: 644400 size: 3600) name: front
+  patch 3 (start: 648000 size: 3600) name: back
+  patch 4 (start: 651600 size: 3600) name: left
+  patch 5 (start: 655200 size: 3600) name: right
+
+End
+

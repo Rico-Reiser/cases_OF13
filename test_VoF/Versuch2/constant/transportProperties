@@ -1,0 +1,22 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+
+
+phases (water air);
+
+
+rhoWater   rho [1 -3 0 0 0 0 0] 1000;    // kg/m^3
+nuWater    nu  [0  2 -1 0 0 0 0] 1e-6;   // m^2/s
+
+
+rhoAir     rho [1 -3 0 0 0 0 0] 1.2;     // kg/m^3
+nuAir      nu  [0  2 -1 0 0 0 0] 1.5e-5; // m^2/s
+
+
+sigma      sigma [1 0 -2 0 0 0 0] 0.072;   // N/m

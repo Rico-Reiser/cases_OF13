@@ -1,0 +1,33 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+}
+
+phases (water air);
+
+water
+{
+    transport
+    {
+        type Newtonian;
+        nu 1e-6;
+    }
+
+    contactAngle
+    {
+        type constant;
+        theta0 45;    // << hier der Winkel
+        limit 1;
+    }
+}
+
+air
+{
+    transport
+    {
+        type Newtonian;
+        nu 1.5e-5;
+    }
+}

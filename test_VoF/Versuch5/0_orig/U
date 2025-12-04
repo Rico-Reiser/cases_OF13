@@ -1,0 +1,59 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions [0 1 -1 0 0 0 0];
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+   inlet
+{
+    type            codedFixedValue;
+    value           uniform (0 0 0);
+    redirectType    uniformFixedValue;
+
+    code
+    #{
+        const scalar t = this->db().time().value();
+        vector Uinlet;
+
+        if (t <= 0.3)
+            Uinlet = vector(0, 0, -0.1);
+        else
+            Uinlet = vector(0, 0, 0);
+
+        operator==(Uinlet);
+    #};
+}
+
+
+    walls
+    {
+        type            noSlip;
+    }
+    outlet
+    {
+//    This velocity inlet/outlet boundary condition is applied to pressure
+//    boundaries where the pressure is specified.  A zero-gradient condition is
+//    applied for outflow (as defined by the flux); for inflow, the velocity is
+//    obtained from the patch-face normal component of the internal-cell value.
+//    The tangential patch velocity can be optionally specified.
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+
+    plattform
+    {
+        type fixedValue;      
+        value uniform (0 0 0);
+    }
+
+   
+}
+

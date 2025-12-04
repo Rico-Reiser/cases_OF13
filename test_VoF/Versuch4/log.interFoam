@@ -1,0 +1,32 @@
+
+interFoam has been superseded and replaced by the more general
+incompressibleVoF solver module executed by the foamRun application:
+
+    foamRun -solver incompressibleVoF
+
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-326f58eca1b4
+Exec   : foamRun -solver incompressibleVoF
+Date   : Nov 23 2025
+Time   : 17:43:11
+Host   : "Rico"
+PID    : 33556
+I/O    : uncollated
+Case   : /home/rico-reiser/test_VoF/Versuch4
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Selecting solver incompressibleVoF

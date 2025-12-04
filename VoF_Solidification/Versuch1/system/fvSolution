@@ -1,0 +1,68 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+solvers
+{
+    alpha.water
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.1;
+        nSubCycles      2;
+    }
+
+    alpha.air
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.1;
+        nSubCycles      2;
+    }
+
+    U
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.1;
+    }
+
+    p_rgh
+    {
+        solver          GAMG;
+        tolerance       1e-8;
+        relTol          0.1;
+        smoother        DIC;
+        nCellsInCoarsestLevel 10;
+    }
+}
+
+
+PIMPLE
+{
+    nOuterCorrectors          2;
+    nCorrectors               2;
+    nNonOrthogonalCorrectors  0;
+    momentumPredictor         yes;
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p_rgh 0.3;
+    }
+    equations
+    {
+        U 0.7;
+        alpha.water 0.7;
+        alpha.air 0.7;
+    }
+}

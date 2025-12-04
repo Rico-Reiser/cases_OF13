@@ -1,0 +1,29 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version: 13                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+
+
+rhoWater      rho [1 -3 0 0 0 0 0] 1000;
+rhoAir        rho [1 -3 0 0 0 0 0] 1.2;
+
+nuWater       nu [0 2 -1 0 0 0 0] 1e-6;
+nuAir         nu [0 2 -1 0 0 0 0] 1.5e-5;
+
+sigma         sigma [1 0 -2 0 0 0 0] 0.072;
+
+alphaTWater   alphaT [0 2 -1 0 0 0 0] 1.4e-7;
+alphaTAir     alphaT [0 2 -1 0 0 0 0] 2.2e-5;
+

@@ -1,0 +1,44 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+// Starttemperatur Wasser
+internalField   uniform 293.15;   
+
+boundaryField
+{
+    left
+    {
+        type fixedValue;
+        value uniform 200;   // Wandtemperatur
+    }
+
+    right
+    {
+        type fixedValue;
+        value uniform 200;   // Wandtemperatur
+    }
+
+    top
+    {
+        type fixedValue;
+        value uniform 200;   // Wandtemperatur
+    }
+
+    bottom
+    {
+        type fixedValue;
+        value uniform 200;   // Wandtemperatur
+    }
+
+    frontAndBack
+    {
+        type empty;          // 2D
+    }
+}

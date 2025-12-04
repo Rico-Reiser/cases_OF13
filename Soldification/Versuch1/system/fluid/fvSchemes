@@ -1,0 +1,52 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+
+// Time derivative scheme
+ddtSchemes
+{
+    default         Euler;
+}
+
+// Gradient schemes
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+// Divergence schemes (nur Felder mit expliziten Quellen)
+divSchemes
+{
+    default         none;
+}
+
+// Laplacian schemes (Temperatur/Enthalpie)
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+// Interpolation schemes
+interpolationSchemes
+{
+    default         linear;
+}
+
+// SnGrad schemes
+snGradSchemes
+{
+    default         corrected;
+}
+
+// ************************************************************************* //

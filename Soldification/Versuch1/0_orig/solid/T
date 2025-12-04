@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\      /  O peration     | Version: 13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 200;  // Starttemperatur des Solids
+
+boundaryField
+{
+    fluidInterface
+    {
+        type            coupledTemperature;
+        value           uniform 290;
+    }
+
+    wall
+    {
+        type            fixedValue;
+        value           uniform 200; // z.B. Kühltemperatur
+    }
+}

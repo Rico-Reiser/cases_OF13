@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\      /   O peration     | Version: 13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      h;
+}
+
+dimensions      [0 2 -2 1 0 0 0]; // Enthalpie: [J/kg]
+
+internalField   uniform 4180*297;  // Beispiel: cp*T0, z.B. Wasser bei 297K
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 4180*297; // gleiche Temperatur wie Fluid
+    }
+
+    outlet
+    {
+        type            zeroGradient; // keine Rückwirkung
+    }
+
+    fluidInterface
+    {
+        type            coupledTemperature; // Kopplung zum Solid
+        value           uniform 4180*297;
+    }
+
+    topAndBottom
+    {
+        type            zeroGradient;
+    }
+
+    wall
+    {
+        type            coupledTemperature; // koppelt sich an den Festkörper
+        value           uniform 4180*297;
+    }
+
+    #includeEtc "caseDicts/setConstraintTypes"
+}

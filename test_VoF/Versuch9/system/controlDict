@@ -1,0 +1,34 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     staccatoFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         10;
+
+// --- Time step control (MUST HAVE for VOF) ---
+adjustTimeStep  yes;
+maxCo           0.5;         // or even 0.25 for stability
+maxAlphaCo      0.5;
+maxDeltaT       0.005;       // 5 ms max
+
+// initial guess (overwritten soon anyway)
+deltaT          0.001;
+
+// --- Output ---
+writeControl    runTime;
+writeInterval   0.01;
+
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+
+runTimeModifiable true;

@@ -1,0 +1,32 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+
+
+defaultFieldValues
+(
+    volScalarFieldValue alpha 0
+    volScalarFieldValue beta  0
+);
+
+
+regions
+(
+    cylinderToCell
+    {
+        p1 (0 0 -0.001);
+        p2 (0 0  0.0);         
+        radius 0.005;
+
+        fieldValues
+        (
+            volScalarFieldValue alpha 1
+            volScalarFieldValue beta  1   
+        );
+    }
+);

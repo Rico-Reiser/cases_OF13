@@ -1,0 +1,76 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nSurfaceLayers;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    bottom
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    top
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    front
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    back
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    left
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    right
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0();
+    }
+    walls
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    plattform
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+}
+
+
+// ************************************************************************* //
